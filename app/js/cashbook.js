@@ -37,7 +37,7 @@
   }
   function renderMovements(ds, s) {
     var rows = [];
-    if (s.cashSales) rows.push(['Cash sales (' + s.billsCount + ' bills)', s.cashSales, 'in', 'auto']);
+    if (s.cashSales) rows.push(['Cash sales (' + s.cashBillsCount + ' bills)', s.cashSales, 'in', 'auto']);
     if (s.walletSales) rows.push(['Wallet / bank sales', s.walletSales, 'in', 'auto']);
     if (s.udhaarGiven) rows.push(['Udhaar diya (bills)', s.udhaarGiven, 'udhaar', 'auto']);
     if (s.wasooliCash) rows.push(['Wasooli — cash', s.wasooliCash, 'in', 'auto']);

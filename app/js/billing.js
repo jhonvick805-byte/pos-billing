@@ -81,26 +81,14 @@
         else if (searchEl.value.trim()) { inlineCreateProduct(searchEl.value.trim()); }
       }
     });
-    el.addEventListener('click', function (e) {
-      var addBtn = e.target.closest('[data-add]');
-      if (addBtn) { addProductById(addBtn.getAttribute('data-add')); return; }
-      var pick = e.target.closest('[data-pick]');
-      if (pick) { addProductById(pick.getAttribute('data-pick')); return; }
-      var newItem = e.target.closest('[data-new-item]');
-      if (newItem) { inlineCreateProduct(searchEl.value.trim()); return; }
-      var chip = e.target.closest('[data-method]');
-      if (chip) { setMethod(chip.getAttribute('data-method')); return; }
-      var fast = e.target.closest('[data-fast]');
-      if (fast) { applyFastCash(fast.getAttribute('data-fast')); return; }
-      var resume = e.target.closest('[data-resume-hold]');
-      if (resume) { resumeHold(resume.getAttribute('data-resume-hold')); return; }
-      var cust = e.target.closest('[data-pick-customer]');
-      if (cust) { pickCustomer(cust.getAttribute('data-pick-customer')); return; }
-      var newCust = e.target.closest('[data-new-customer]');
-      if (newCust) { inlineCreateCustomer(); return; }
-      var clearCust = e.target.closest('[data-clear-customer]');
-      if (clearCust) { cart.customerId = null; renderCustomerBox(); return; }
-    });
+    // The delegated click handler lives on the PERSISTENT #view element,
+    // but bind() runs on EVERY billing render — addEventListener without a
+    // remove stacked one more identical handler per visit, so one tile
+    // click added the item N times (R2 live test: Rice/Daal doubled on
+    // BILL-0001). Remove-then-add with the single stored reference keeps
+    // exactly one handler no matter how often billing re-renders.
+    el.removeEventListener('click', onContainerClick);
+    el.addEventListener('click', onContainerClick);
     el.querySelector('#disc-amount').addEventListener('input', function (e) { cart.discount = Number(e.target.value) || 0; renderCart(); });
     el.querySelector('#disc-type').addEventListener('change', function (e) { cart.discountType = e.target.value; renderCart(); });
     el.querySelector('#tendered').addEventListener('input', function (e) { cart.tendered = e.target.value; renderCart(); });
@@ -110,6 +98,28 @@
     el.querySelector('#btn-new').addEventListener('click', function () { cart = blankCart(); SP.app.go('#/billing'); });
   }
 
+  // Single delegated click handler for the billing view (see bind() —
+  // stored once at module level so removeEventListener can de-duplicate it).
+  function onContainerClick(e) {
+    var addBtn = e.target.closest('[data-add]');
+    if (addBtn) { addProductById(addBtn.getAttribute('data-add')); return; }
+    var pick = e.target.closest('[data-pick]');
+    if (pick) { addProductById(pick.getAttribute('data-pick')); return; }
+    var newItem = e.target.closest('[data-new-item]');
+    if (newItem) { inlineCreateProduct(searchEl.value.trim()); return; }
+    var chip = e.target.closest('[data-method]');
+    if (chip) { setMethod(chip.getAttribute('data-method')); return; }
+    var fast = e.target.closest('[data-fast]');
+    if (fast) { applyFastCash(fast.getAttribute('data-fast')); return; }
+    var resume = e.target.closest('[data-resume-hold]');
+    if (resume) { resumeHold(resume.getAttribute('data-resume-hold')); return; }
+    var cust = e.target.closest('[data-pick-customer]');
+    if (cust) { pickCustomer(cust.getAttribute('data-pick-customer')); return; }
+    var newCust = e.target.closest('[data-new-customer]');
+    if (newCust) { inlineCreateCustomer(); return; }
+    var clearCust = e.target.closest('[data-clear-customer]');
+    if (clearCust) { cart.customerId = null; renderCustomerBox(); return; }
+  }
   function renderResults(q) {
     q = (q || '').trim().toLowerCase();
     if (!q) { resultsEl.innerHTML = ''; return; }

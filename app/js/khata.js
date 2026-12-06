@@ -45,8 +45,16 @@
     var inp = document.getElementById('pin-input');
     inp.focus();
     var check = function () {
+      // Clear a stale "Ghalat PIN" from a previous wrong attempt first —
+      // otherwise it stays visible even after the correct PIN (R2: the
+      // tester read the stuck gate + stale error as "1234 rejected").
+      document.getElementById('pin-error').textContent = '';
       SP.store.checkPin(inp.value).then(function (ok) {
-        if (ok) SP.app.go('#/khata');
+        // Re-render THIS page, not go('#/khata'): on a detail gate
+        // (#/khata/<id>) navigating to the list would drop the detail view.
+        // (go() now also re-renders on same-hash, but route() is the
+        // direct statement of intent here.)
+        if (ok) SP.app.route();
         else document.getElementById('pin-error').textContent = SP.i18n.t('wrong_pin');
       });
     };
@@ -54,6 +62,12 @@
     inp.addEventListener('keydown', function (e) { if (e.key === 'Enter') check(); });
   }
   function renderList(kind, q) {
+    // Tab names are plural ('customers'/'suppliers'); party kinds are
+    // singular ('customer'/'supplier'). Comparing them raw matched NOTHING,
+    // so both lists were always empty and always showed the supplier
+    // empty-state — even with a Rs 650 customer balance (R2 live test).
+    if (kind === 'customers') kind = 'customer';
+    if (kind === 'suppliers') kind = 'supplier';
     q = (q || '').trim().toLowerCase();
     var parties = SP.store.DB.khata_parties.filter(function (p) { return p.kind === kind; });
     var rows = parties.map(function (p) {

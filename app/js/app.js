@@ -4,7 +4,16 @@
 (function () {
   var viewEl, topEl, tabsEl;
 
-  function go(hash) { location.hash = hash; }
+  function go(hash) {
+    // Same-hash navigation MUST still re-render: setting location.hash to
+    // its current value fires NO hashchange, so without this every in-place
+    // action silently did nothing and left stale UI on screen — khata tabs,
+    // PIN unlock, settings save, sort, and "Naya Bill" after a save all
+    // looked dead in the 6 Dec live test (R2). Re-rendering the current
+    // route is safe: every render rebuilds from the live store.
+    if (location.hash === hash) route();
+    else location.hash = hash;
+  }
   function shopName() { return (SP.store.settings().shop_name || 'ERP Suite Simple POS'); }
 
   function renderTopBar() {

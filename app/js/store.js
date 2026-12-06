@@ -291,7 +291,12 @@
     });
     var salesTotal = cashSales + walletSales + udhaarGiven - refunds;
     return {
-      date: ds, billsCount: bills.filter(function (b) { return b.total >= 0; }).length, salesTotal: salesTotal, cashSales: cashSales,
+      date: ds, billsCount: bills.filter(function (b) { return b.total >= 0; }).length,
+      // Cash-only bill count: the cash-book "Cash sales (N bills)" row used
+      // billsCount (ALL sale bills), so 1 cash + 1 udhaar bill printed
+      // "(2 bills)" (R2). Cash sales must count cash bills only.
+      cashBillsCount: bills.filter(function (b) { return b.total >= 0 && b.payment_method === 'cash'; }).length,
+      salesTotal: salesTotal, cashSales: cashSales,
       walletSales: walletSales, udhaarGiven: udhaarGiven, refundsTotal: refunds, cashRefunds: cashRefunds,
       wasooliTotal: wasooliTotal, wasooliCash: wasooliCash, kharchaTotal: kharcha,
       supplierPaidCash: supplierPaidCash, gharBank: gharBank, extraCashIn: extraIn
