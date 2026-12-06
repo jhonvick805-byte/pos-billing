@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ERP Suite Simple POS — Bill bhi, khata bhi, 30 second mein</title>
+<meta name="description" content="Simple POS Billing for small Pakistani shops: fast billing with a bill-verification QR, digital khata (udhaar ledger), daily cash book and one-tap backup. Free forever plan, Pro Rs 499/mo. Works offline, Urdu-first.">
+<script>document.documentElement.classList.add('js')</script>
+<link rel="stylesheet" href="css/landing.css">
+</head>
+<body>
+<header class="lp-top">
+  <a class="lp-brand" href="#">ERP Suite <span>Simple POS</span></a>
+  <nav class="lp-nav">
+    <a href="#features">Features</a>
+    <a href="#templates">Templates</a>
+    <a href="#pricing">Pricing</a>
+    <a href="#faq">FAQ</a>
+  </nav>
+  <a class="btn btn-gold" href="app/index.html">App Kholein / Open App</a>
+</header>
+
+<section class="lp-hero">
+  <div class="lp-hero-copy reveal">
+    <p class="eyebrow">ERP Suite Simple POS · Pakistan ke chhote dukaan ke liye</p>
+    <h1>Bill bhi, khata bhi — <span>30 second mein</span></h1>
+    <p class="sub">Kiryana, barber, tailor, dry clean, mobile repair — 12 qism ki dukaanon ke liye tez billing, bill-verification QR, aur poora digital khata. Offline chalta hai, Urdu-first hai, aur Free plan hamesha ke liye muft hai.</p>
+    <div class="cta-row">
+      <a class="btn btn-gold big" href="app/index.html">Muft Shuru Karein</a>
+      <a class="btn btn-ghost big" href="#dashboard">Demo Dekhein</a>
+    </div>
+    <p class="trust">Offline-first · Urdu-first · No FBR claims · Data sirf aap ke phone par</p>
+  </div>
+  <div class="lp-hero-visual reveal">
+    <div class="phone-frame">
+      <div class="phone-top"><span id="pv-shop">Demo General Store</span><span class="badge">Muft</span></div>
+      <div class="phone-stats">
+        <div><span>Aaj ki sales</span><b id="pv-sales">Rs 0</b></div>
+        <div><span>Milna hai</span><b id="pv-milna">Rs 0</b></div>
+        <div><span>Aaj wasooli</span><b id="pv-wasooli">Rs 0</b></div>
+      </div>
+      <div class="phone-bill"><span>BILL-0015 · Cash</span><b id="pv-bill">Rs 0</b></div>
+      <p class="phone-note">Live preview — demo data se · <a href="app/index.html">App kholein</a></p>
+    </div>
+  </div>
+</section>
+
+<section class="lp-section" id="dashboard">
+  <div class="lp-wrap">
+    <h2 class="reveal">Aaj ka hisab, aik nazar mein</h2>
+    <p class="section-sub reveal">Neeche wale charts demo data se live ban rahe hain — wahi data jo app ke demo mode mein hai.</p>
+    <div class="charts-grid">
+      <article class="chart-card reveal">
+        <h3>Daily sales — pichle 7 din</h3>
+        <p class="muted">Rs sales per day · Demo data</p>
+        <div id="chart-1" class="chart-box">Demo data nahi mila</div>
+      </article>
+      <article class="chart-card reveal">
+        <h3>Khata recovery — Udhaar vs Wasooli</h3>
+        <p class="muted">Pichle 4 hafte · Demo data</p>
+        <div id="chart-2" class="chart-box">Demo data nahi mila</div>
+      </article>
+      <article class="chart-card reveal wide">
+        <h3>Monthly summary — is mahine</h3>
+        <p class="muted">Sales split + wasooli ring · Demo data</p>
+        <div id="chart-3" class="chart-box">Demo data nahi mila</div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="lp-counters">
+  <div class="lp-wrap counters-grid">
+    <div class="counter reveal"><b><span class="count" data-count-key="billsToday">0</span></b><span>Bills aaj (demo)</span></div>
+    <div class="counter reveal"><b>Rs <span class="count" data-count-key="wasooliMonth">0</span></b><span>Wasooli is mahine (demo)</span></div>
+    <div class="counter reveal"><b><span class="count" data-count-key="khataCustomers">0</span></b><span>Khata customers (demo)</span></div>
+    <div class="counter reveal"><b><span class="count" data-count-key="templates">0</span></b><span>Shop templates</span></div>
+  </div>
+  <p class="lp-wrap muted small center">Upar wale numbers demo data se hain — asli customers nahi.</p>
+</section>
+
+<section class="lp-section" id="templates">
+  <div class="lp-wrap">
+    <h2 class="reveal">12 shop types — apni dukaan chunein</h2>
+    <p class="section-sub reveal">Har template mein apne fields, seed items aur bill wording hai. Koi tile khaali nahi — sab tayyar hain.</p>
+    <div class="tiles-grid" id="template-tiles"></div>
+  </div>
+</section>
+
+<section class="lp-section" id="features">
+  <div class="lp-wrap">
+    <h2 class="reveal">Jo kaam aata hai, wahi hai — kuch zyada nahi</h2>
+    <div class="features-grid">
+      <article class="feature reveal"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h6l-1 8 9-12h-6l1-8z"/></svg><h3>30-second bill</h3><p>Search mein type karein, Enter dabayein — bill tayyar. Walk-in cash bill ke liye customer data zaroori nahi.</p><small>Kaise: item chunein → payment → print</small></article>
+      <article class="feature reveal"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v14H4z M4 9h16 M8 13h5"/></svg><h3>Digital khata</h3><p>Udhaar, wasooli, supplier khata, Lena Dena — balance khud judta hai (SUM), kabhi ghalat nahi hota.</p><small>Kaise: Udhaar bill ya Wasooli — 3 taps</small></article>
+      <article class="feature reveal"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h3v3h-3zM18 18h2v2h-2z"/></svg><h3>QR verification</h3><p>Har bill par bill-verification QR — customer scan karke bill ki tasdeeq kar sakta hai. Ye FBR QR nahi hai.</p><small>Kaise: bill print karein — QR khud ban jata hai</small></article>
+      <article class="feature reveal"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 1 0 10 10M12 6v6l4 2"/></svg><h3>Offline-first</h3><p>Bijli ya internet jaye to bhi billing chalti hai — sab kuch phone par save hota hai.</p><small>Kaise: app kholein — internet ki zaroorat nahi</small></article>
+      <article class="feature reveal"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16M4 12h10M4 19h7"/></svg><h3>Urdu-first</h3><p>Roman Urdu labels, Western digits mein Rs amounts — staff minutes mein seekh jata hai.</p><small>Kaise: Settings mein Urdu script bhi hai</small></article>
+      <article class="feature reveal"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg><h3>Daily backup + restore</h3><p>Aik tap mein saara data aik file mein — wapas laana bhi aik tap. 30 din ki history app mein.</p><small>Kaise: Settings → Backup Lein</small></article>
+    </div>
+  </div>
+</section>
+
+<section class="lp-section lp-how">
+  <div class="lp-wrap">
+    <h2 class="reveal">3 steps — shuru se din band tak</h2>
+    <div class="steps">
+      <div class="step reveal"><span class="num">1</span><h3>Setup — 5 minute</h3><p>Dukaan ka naam, phone, qism chunein — seed items khud load ho jate hain.</p></div>
+      <div class="step reveal"><span class="num">2</span><h3>Bill — 30 second</h3><p>Item chunein, payment lein, print karein ya WhatsApp par bhejein.</p></div>
+      <div class="step reveal"><span class="num">3</span><h3>Khata + Day Close — 2 minute</h3><p>Wasooli darj karein, reminders bhejein, shaam ko galla gin kar din band karein.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="lp-section" id="pricing">
+  <div class="lp-wrap">
+    <h2 class="reveal">Pricing — saaf, chhupa hua kuch nahi</h2>
+    <p class="section-sub reveal">No per-bill fee — ever.</p>
+    <div class="pricing-grid">
+      <article class="price-card reveal">
+        <h3>Muft — Free</h3>
+        <p class="price">Rs 0 <span>/ hamesha</span></p>
+        <ul>
+          <li>100 bills / mahina</li>
+          <li>100 products</li>
+          <li>50 khata customers · 20 suppliers</li>
+          <li>80mm print + WhatsApp share</li>
+          <li>Khata, cash book, day-close, reminders</li>
+          <li>PIN lock · Day-total CSV</li>
+        </ul>
+        <a class="btn btn-navy big" href="app/index.html">Muft Shuru Karein</a>
+      </article>
+      <article class="price-card pro reveal">
+        <h3>Pro</h3>
+        <p class="price">Rs 499 <span>/ mahina</span></p>
+        <p class="muted">ya Rs 4,999 / saal (2 mahine muft)</p>
+        <ul>
+          <li>Unlimited bills · 500 products</li>
+          <li>Unlimited khata customers / suppliers</li>
+          <li>Hold-bill (max 3) · 90-day reprint history</li>
+          <li>PDF statements · Full CSV export</li>
+          <li>Credit-limit warning · Month-close marker</li>
+          <li>Priority WhatsApp support</li>
+        </ul>
+        <a class="btn btn-gold big" href="app/index.html#/settings">Pro Lein</a>
+      </article>
+    </div>
+    <p class="center muted reveal">Full ERP (stock, purchases, multi-branch) chahiye? ERP Suite Standard Rs 2,499/mahina — upgrade tab hota hai jab stock/purchases ki zaroorat pare.</p>
+  </div>
+</section>
+
+<section class="lp-section" id="faq">
+  <div class="lp-wrap">
+    <h2 class="reveal">Aksar pooche gaye sawaal</h2>
+    <div class="faq-list">
+      <details class="reveal"><summary>Kya ye FBR invoice hai?</summary><p>Nahi. Ye FBR invoice nahi hai — har bill par yehi likha hota hai. Agar aap sales-tax registered hain to FBR digital invoicing ke liye licensed integrator / PRAL chahiye — ye app us ke liye nahi hai.</p></details>
+      <details class="reveal"><summary>Kya internet ke baghair chalega?</summary><p>Ji — billing, khata, cash book aur day-close sab offline chalte hain. Sirf WhatsApp share aur wa.me reminders kholne ke liye internet chahiye.</p></details>
+      <details class="reveal"><summary>Agar phone kho jaye ya kharab ho jaye to data ka kya hoga?</summary><p>Roz aik tap mein backup lein — aik file mein saara data (bills, khata, cash, settings) mehfooz ho jata hai. Naye phone par file se wapas laayein — restore se pehle maujooda data ka auto-backup bhi banta hai.</p></details>
+      <details class="reveal"><summary>Ye kin dukaanon ke liye hai?</summary><p>12 qism: kiryana, barber, tailor, dry clean, mobile accessories + repair, cosmetics, garments, footwear, bakery, fast food, stationery aur pharmacy (billing only). Apni category bhi add kar sakte hain.</p></details>
+      <details class="reveal"><summary>Pro kya unlock karta hai?</summary><p>Unlimited bills, 500 products, unlimited khata customers/suppliers, hold-bill, 90 din ki reprint history, PDF statements, full CSV, credit-limit warning aur month-close marker.</p></details>
+      <details class="reveal"><summary>Pro ke liye payment kaise hogi?</summary><p>Manual — JazzCash / EasyPaisa / bank transfer + receipt, jaisa ERP Suite mein hota hai. Main site par launch ke saath milega; is demo mein khareeda nahi ja sakta.</p></details>
+      <details class="reveal"><summary>Kya main apni dukaan ki qism baad mein badal sakta hoon?</summary><p>Ji — Settings se category kabhi bhi badal sakte hain. Fields, labels aur slip foran badal jate hain; purane bills aur khata data kuch delete nahi hota.</p></details>
+      <details class="reveal"><summary>Kya business ka naam badal sakta hoon?</summary><p>Ji — Settings mein naam kabhi bhi badal sakte hain, naya business add kar sakte hain aur businesses ke beech switch kar sakte hain. Naya naam header, bills aur print par foran aa jata hai.</p></details>
+    </div>
+  </div>
+</section>
+
+<footer class="lp-footer">
+  <div class="lp-wrap">
+    <p><b>ERP Suite Simple POS</b> — Bill bhi, khata bhi.</p>
+    <p><a href="app/index.html">App kholein</a> · <a href="#pricing">Pricing</a> · <a href="#faq">FAQ</a></p>
+    <p class="muted">Ye FBR invoice nahi hai. Demo data — prices are examples, asli market rates nahi. © 2026 ERP Suite.</p>
+  </div>
+</footer>
+<script src="app/js/templates-data.js"></script>
+<script src="app/js/charts.js"></script>
+<script src="js/landing.js"></script>
+</body>
+</html>

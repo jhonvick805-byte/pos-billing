@@ -1,0 +1,1542 @@
+{
+  "_note": "Demo data — all figures are EXAMPLE demo data, not real customers. Dates are days_ago (relative to load day) + time; the loader materializes real dates. \"demo\": true on every record.",
+  "demo": true,
+  "shop": {
+    "name": "Demo General Store",
+    "phone": "0300 1234567",
+    "address": "Main Bazaar, Rahim Yar Khan",
+    "template_id": "kiryana",
+    "language": "roman",
+    "demo": true
+  },
+  "customers": [
+    {
+      "id": "c-ahmed",
+      "name": "Ahmed Raza",
+      "phone": "0301 1111111"
+    },
+    {
+      "id": "c-bilal",
+      "name": "Bilal Ahmed",
+      "phone": "0302 2222222"
+    },
+    {
+      "id": "c-naveed",
+      "name": "Chaudhry Naveed",
+      "phone": "0303 3333333"
+    },
+    {
+      "id": "c-danish",
+      "name": "Danish Ali",
+      "phone": "0304 4444444"
+    },
+    {
+      "id": "c-ehsan",
+      "name": "Ehsan Ullah",
+      "phone": "0305 5555555"
+    },
+    {
+      "id": "c-farhan",
+      "name": "Farhan Malik",
+      "phone": "0306 6666666"
+    }
+  ],
+  "khata_parties": [
+    {
+      "id": "c-ahmed",
+      "kind": "customer",
+      "name": "Ahmed Raza",
+      "phone": "0301 1111111",
+      "opening_balance": 0,
+      "opening_date_days_ago": 40,
+      "credit_limit": 5000,
+      "note": "Mohalla regular"
+    },
+    {
+      "id": "c-bilal",
+      "kind": "customer",
+      "name": "Bilal Ahmed",
+      "phone": "0302 2222222",
+      "opening_balance": 1000,
+      "opening_date_days_ago": 35,
+      "credit_limit": 10000,
+      "note": "Purana hisab — follow up"
+    },
+    {
+      "id": "c-naveed",
+      "kind": "customer",
+      "name": "Chaudhry Naveed",
+      "phone": "0303 3333333",
+      "opening_balance": 0,
+      "opening_date_days_ago": 40,
+      "credit_limit": null,
+      "note": ""
+    },
+    {
+      "id": "c-danish",
+      "kind": "customer",
+      "name": "Danish Ali",
+      "phone": "0304 4444444",
+      "opening_balance": 0,
+      "opening_date_days_ago": 40,
+      "credit_limit": null,
+      "note": ""
+    },
+    {
+      "id": "c-ehsan",
+      "kind": "customer",
+      "name": "Ehsan Ullah",
+      "phone": "0305 5555555",
+      "opening_balance": 0,
+      "opening_date_days_ago": 40,
+      "credit_limit": null,
+      "note": ""
+    },
+    {
+      "id": "c-farhan",
+      "kind": "customer",
+      "name": "Farhan Malik",
+      "phone": "0306 6666666",
+      "opening_balance": 500,
+      "opening_date_days_ago": 30,
+      "credit_limit": 5000,
+      "note": "Monthly settlement"
+    },
+    {
+      "id": "s-madina",
+      "kind": "supplier",
+      "name": "Al-Madina Traders",
+      "phone": "0300 7777777",
+      "opening_balance": 0,
+      "opening_date_days_ago": 40,
+      "credit_limit": null,
+      "note": "Kiryana wholesale"
+    },
+    {
+      "id": "s-shama",
+      "kind": "supplier",
+      "name": "Shama Wholesale",
+      "phone": "0300 8888888",
+      "opening_balance": 0,
+      "opening_date_days_ago": 40,
+      "credit_limit": null,
+      "note": ""
+    }
+  ],
+  "khata_entries": [
+    {
+      "id": "demo-0001",
+      "party_id": "c-ahmed",
+      "kind": "bill_udhaar",
+      "amount": 5000,
+      "method": null,
+      "bill_id": "old-ahmed-1",
+      "corrects_entry_id": null,
+      "note": "Bill BILL-0002 (purana)",
+      "days_ago": 12,
+      "time": "11:20"
+    },
+    {
+      "id": "demo-0002",
+      "party_id": "c-ahmed",
+      "kind": "wasooli",
+      "amount": 500,
+      "method": "cash",
+      "bill_id": null,
+      "corrects_entry_id": null,
+      "note": "Cash wasooli",
+      "days_ago": 5,
+      "time": "18:05"
+    },
+    {
+      "id": "demo-0003",
+      "party_id": "c-bilal",
+      "kind": "bill_udhaar",
+      "amount": 5500,
+      "method": null,
+      "bill_id": "old-bilal-1",
+      "corrects_entry_id": null,
+      "note": "Bill (purana)",
+      "days_ago": 35,
+      "time": "12:10"
+    },
+    {
+      "id": "demo-0004",
+      "party_id": "c-bilal",
+      "kind": "udhaar_diya",
+      "amount": 2000,
+      "method": null,
+      "bill_id": null,
+      "corrects_entry_id": null,
+      "note": "Udhaar — samaan",
+      "days_ago": 24,
+      "time": "10:00"
+    },
+    {
+      "id": "demo-0005",
+      "party_id": "c-bilal",
+      "kind": "wasooli",
+      "amount": 300,
+      "method": "cash",
+      "bill_id": null,
+      "corrects_entry_id": null,
+      "note": "Thora thora — part payment",
+      "days_ago": 20,
+      "time": "19:40"
+    },
+    {
+      "id": "demo-0006",
+      "party_id": "c-naveed",
+      "kind": "udhaar_diya",
+      "amount": 2000,
+      "method": null,
+      "bill_id": null,
+      "corrects_entry_id": null,
+      "note": "Udhaar — samaan",
+      "days_ago": 10,
+      "time": "13:15"
+    },
+    {
+      "id": "demo-0007",
+      "party_id": "c-naveed",
+      "kind": "wasooli",
+      "amount": 3000,
+      "method": "cash",
+      "bill_id": null,
+      "corrects_entry_id": null,
+      "note": "Advance jama — zyada de diya",
+      "days_ago": 2,
+      "time": "17:30"
+    },
+    {
+      "id": "demo-0009",
+      "party_id": "c-danish",
+      "kind": "bill_udhaar",
+      "amount": 1800,
+      "method": null,
+      "bill_id": "old-danish-1",
+      "corrects_entry_id": null,
+      "note": "Bill (purana)",
+      "days_ago": 9,
+      "time": "12:40"
+    },
+    {
+      "id": "demo-0010",
+      "party_id": "c-danish",
+      "kind": "wasooli",
+      "amount": 1800,
+      "method": "cash",
+      "bill_id": null,
+      "corrects_entry_id": null,
+      "note": "Full payment — hisab barabar",
+      "days_ago": 8,
+      "time": "18:20"
+    },
+    {
+      "id": "demo-0008",
+      "party_id": "c-danish",
+      "kind": "udhaar_diya",
+      "amount": 100,
+      "method": null,
+      "bill_id": null,
+      "corrects_entry_id": null,
+      "note": "Ghalat entry — theek ki gayi",
+      "days_ago": 8,
+      "time": "12:00"
+    },
+    {
+      "id": "demo-0012",
+      "party_id": "c-danish",
+      "kind": "correction",
+      "amount": -100,
+      "method": null,
+      "bill_id": null,
+      "corrects_entry_id": "demo-0008",
+      "note": "Ghalat entry theek ki",
+      "days_ago": 8,
+      "time": "12:05"
+    },
+    {
+      "id": "demo-0013",
+      "party_id": "c-ehsan",
+      "kind": "bill_udhaar",
+      "amount": 1360,
+      "method": null,
+      "bill_id": "bill-0009",
+      "corrects_entry_id": null,
+      "note": "Bill BILL-0009",
+      "days_ago": 3,
+      "time": "15:10"
+    },
+    {
+      "id": "demo-0014",
+      "party_id": "c-farhan",
+      "kind": "bill_udhaar",
+      "amount": 3000,
+      "method": null,
+      "bill_id": "old-farhan-1",
+      "corrects_entry_id": null,
+      "note": "Bill (purana)",
+      "days_ago": 18,
+      "time": "11:05"
+    },
+    {
+      "id": "demo-0015",
+      "party_id": "c-farhan",
+      "kind": "wasooli",
+      "amount": 750,
+      "method": "cash",
+      "bill_id": null,
+      "corrects_entry_id": null,
+      "note": "Cash wasooli",
+      "days_ago": 6,
+      "time": "18:50"
+    },
+    {
+      "id": "demo-0016",
+      "party_id": "s-madina",
+      "kind": "maal_aaya",
+      "amount": 20000,
+      "method": null,
+      "bill_id": null,
+      "corrects_entry_id": null,
+      "note": "Maal aaya — atta, cheeni, ghee",
+      "days_ago": 6,
+      "time": "09:30"
+    },
+    {
+      "id": "demo-0017",
+      "party_id": "s-madina",
+      "kind": "payment_diya",
+      "amount": 7500,
+      "method": "cash",
+      "bill_id": null,
+      "corrects_entry_id": null,
+      "note": "Payment — cash",
+      "days_ago": 2,
+      "time": "16:00"
+    },
+    {
+      "id": "demo-0018",
+      "party_id": "s-shama",
+      "kind": "maal_aaya",
+      "amount": 5000,
+      "method": null,
+      "bill_id": null,
+      "corrects_entry_id": null,
+      "note": "Maal aaya — surf, soap",
+      "days_ago": 10,
+      "time": "10:15"
+    },
+    {
+      "id": "demo-0019",
+      "party_id": "s-shama",
+      "kind": "payment_diya",
+      "amount": 1600,
+      "method": "jazzcash",
+      "bill_id": null,
+      "corrects_entry_id": null,
+      "note": "Payment — JazzCash",
+      "days_ago": 4,
+      "time": "15:20"
+    }
+  ],
+  "bills": [
+    {
+      "id": "bill-0001",
+      "bill_no": "BILL-0001",
+      "days_ago": 6,
+      "time": "10:15",
+      "subtotal": 5200,
+      "discount": 0,
+      "discount_type": "flat",
+      "total": 5200,
+      "payment_method": "cash",
+      "tendered": 5350,
+      "change_due": 150,
+      "customer_id": null,
+      "template_id": "kiryana",
+      "template_fields": {},
+      "status": "valid",
+      "returned_by_bill_no": null,
+      "qr_code": null,
+      "held": false,
+      "lines": [
+        {
+          "id": "demo-0020",
+          "product_id": null,
+          "name": "Atta 10 kg",
+          "qty": 2,
+          "unit": "pc",
+          "list_price": 1150,
+          "charged_price": 1150,
+          "line_total": 2300
+        },
+        {
+          "id": "demo-0021",
+          "product_id": null,
+          "name": "Ghee 1 kg",
+          "qty": 2,
+          "unit": "kg",
+          "list_price": 620,
+          "charged_price": 620,
+          "line_total": 1240
+        },
+        {
+          "id": "demo-0022",
+          "product_id": null,
+          "name": "Cheeni 1 kg",
+          "qty": 4,
+          "unit": "kg",
+          "list_price": 175,
+          "charged_price": 175,
+          "line_total": 700
+        },
+        {
+          "id": "demo-0023",
+          "product_id": null,
+          "name": "Surf 1 kg",
+          "qty": 1,
+          "unit": "pc",
+          "list_price": 480,
+          "charged_price": 480,
+          "line_total": 480
+        },
+        {
+          "id": "demo-0024",
+          "product_id": null,
+          "name": "Soap",
+          "qty": 4,
+          "unit": "pc",
+          "list_price": 120,
+          "charged_price": 120,
+          "line_total": 480
+        }
+      ]
+    },
+    {
+      "id": "bill-0002",
+      "bill_no": "BILL-0002",
+      "days_ago": 6,
+      "time": "16:40",
+      "subtotal": 4440,
+      "discount": 0,
+      "discount_type": "flat",
+      "total": 4440,
+      "payment_method": "jazzcash",
+      "tendered": null,
+      "change_due": 0,
+      "customer_id": null,
+      "template_id": "kiryana",
+      "template_fields": {},
+      "status": "valid",
+      "returned_by_bill_no": null,
+      "qr_code": null,
+      "held": false,
+      "lines": [
+        {
+          "id": "demo-0025",
+          "product_id": null,
+          "name": "Rice 1 kg",
+          "qty": 5,
+          "unit": "kg",
+          "list_price": 340,
+          "charged_price": 340,
+          "line_total": 1700
+        },
+        {
+          "id": "demo-0026",
+          "product_id": null,
+          "name": "Daal masoor 1 kg",
+          "qty": 5,
+          "unit": "kg",
+          "list_price": 310,
+          "charged_price": 310,
+          "line_total": 1550
+        },
+        {
+          "id": "demo-0027",
+          "product_id": null,
+          "name": "Biscuits (pack)",
+          "qty": 5,
+          "unit": "pc",
+          "list_price": 90,
+          "charged_price": 90,
+          "line_total": 450
+        },
+        {
+          "id": "demo-0028",
+          "product_id": null,
+          "name": "Cold drink 1.5 L",
+          "qty": 2,
+          "unit": "pc",
+          "list_price": 210,
+          "charged_price": 210,
+          "line_total": 420
+        },
+        {
+          "id": "demo-0029",
+          "product_id": null,
+          "name": "Patti (tea) 250 g",
+          "qty": 1,
+          "unit": "pc",
+          "list_price": 320,
+          "charged_price": 320,
+          "line_total": 320
+        }
+      ]
+    },
+    {
+      "id": "bill-0003",
+      "bill_no": "BILL-0003",
+      "days_ago": 5,
+      "time": "09:50",
+      "subtotal": 7725,
+      "discount": 0,
+      "discount_type": "flat",
+      "total": 7725,
+      "payment_method": "cash",
+      "tendered": 7875,
+      "change_due": 150,
+      "customer_id": null,
+      "template_id": "kiryana",
+      "template_fields": {},
+      "status": "valid",
+      "returned_by_bill_no": null,
+      "qr_code": null,
+      "held": false,
+      "lines": [
+        {
+          "id": "demo-0030",
+          "product_id": null,
+          "name": "Atta 10 kg",
+          "qty": 3,
+          "unit": "pc",
+          "list_price": 1150,
+          "charged_price": 1150,
+          "line_total": 3450
+        },
+        {
+          "id": "demo-0031",
+          "product_id": null,
+          "name": "Cooking oil 1 L",
+          "qty": 4,
+          "unit": "litre",
+          "list_price": 580,
+          "charged_price": 580,
+          "line_total": 2320
+        },
+        {
+          "id": "demo-0032",
+          "product_id": null,
+          "name": "Eggs (dozen)",
+          "qty": 3,
+          "unit": "pc",
+          "list_price": 360,
+          "charged_price": 360,
+          "line_total": 1080
+        },
+        {
+          "id": "demo-0033",
+          "product_id": null,
+          "name": "Cheeni 1 kg",
+          "qty": 5,
+          "unit": "kg",
+          "list_price": 175,
+          "charged_price": 175,
+          "line_total": 875
+        }
+      ]
+    },
+    {
+      "id": "bill-0004",
+      "bill_no": "BILL-0004",
+      "days_ago": 5,
+      "time": "18:25",
+      "subtotal": 5970,
+      "discount": 0,
+      "discount_type": "flat",
+      "total": 5970,
+      "payment_method": "cash",
+      "tendered": 6120,
+      "change_due": 150,
+      "customer_id": null,
+      "template_id": "kiryana",
+      "template_fields": {},
+      "status": "valid",
+      "returned_by_bill_no": null,
+      "qr_code": null,
+      "held": false,
+      "lines": [
+        {
+          "id": "demo-0034",
+          "product_id": null,
+          "name": "Ghee 1 kg",
+          "qty": 3,
+          "unit": "kg",
+          "list_price": 620,
+          "charged_price": 620,
+          "line_total": 1860
+        },
+        {
+          "id": "demo-0035",
+          "product_id": null,
+          "name": "Rice 1 kg",
+          "qty": 6,
+          "unit": "kg",
+          "list_price": 340,
+          "charged_price": 340,
+          "line_total": 2040
+        },
+        {
+          "id": "demo-0036",
+          "product_id": null,
+          "name": "Soap",
+          "qty": 6,
+          "unit": "pc",
+          "list_price": 120,
+          "charged_price": 120,
+          "line_total": 720
+        },
+        {
+          "id": "demo-0037",
+          "product_id": null,
+          "name": "Biscuits (pack)",
+          "qty": 8,
+          "unit": "pc",
+          "list_price": 90,
+          "charged_price": 90,
+          "line_total": 720
+        },
+        {
+          "id": "demo-0038",
+          "product_id": null,
+          "name": "Cold drink 1.5 L",
+          "qty": 3,
+          "unit": "pc",
+          "list_price": 210,
+          "charged_price": 210,
+          "line_total": 630
+        }
+      ]
+    },
+    {
+      "id": "bill-0005",
+      "bill_no": "BILL-0005",
+      "days_ago": 4,
+      "time": "11:05",
+      "subtotal": 5460,
+      "discount": 0,
+      "discount_type": "flat",
+      "total": 5460,
+      "payment_method": "easypaisa",
+      "tendered": null,
+      "change_due": 0,
+      "customer_id": null,
+      "template_id": "kiryana",
+      "template_fields": {},
+      "status": "valid",
+      "returned_by_bill_no": null,
+      "qr_code": null,
+      "held": false,
+      "lines": [
+        {
+          "id": "demo-0039",
+          "product_id": null,
+          "name": "Atta 10 kg",
+          "qty": 2,
+          "unit": "pc",
+          "list_price": 1150,
+          "charged_price": 1150,
+          "line_total": 2300
+        },
+        {
+          "id": "demo-0040",
+          "product_id": null,
+          "name": "Patti (tea) 250 g",
+          "qty": 3,
+          "unit": "pc",
+          "list_price": 320,
+          "charged_price": 320,
+          "line_total": 960
+        },
+        {
+          "id": "demo-0041",
+          "product_id": null,
+          "name": "Surf 1 kg",
+          "qty": 2,
+          "unit": "pc",
+          "list_price": 480,
+          "charged_price": 480,
+          "line_total": 960
+        },
+        {
+          "id": "demo-0042",
+          "product_id": null,
+          "name": "Daal masoor 1 kg",
+          "qty": 4,
+          "unit": "kg",
+          "list_price": 310,
+          "charged_price": 310,
+          "line_total": 1240
+        }
+      ]
+    },
+    {
+      "id": "bill-0006",
+      "bill_no": "BILL-0006",
+      "days_ago": 4,
+      "time": "17:15",
+      "subtotal": 4550,
+      "discount": 0,
+      "discount_type": "flat",
+      "total": 4550,
+      "payment_method": "cash",
+      "tendered": 4700,
+      "change_due": 150,
+      "customer_id": null,
+      "template_id": "kiryana",
+      "template_fields": {},
+      "status": "valid",
+      "returned_by_bill_no": null,
+      "qr_code": null,
+      "held": false,
+      "lines": [
+        {
+          "id": "demo-0043",
+          "product_id": null,
+          "name": "Cooking oil 1 L",
+          "qty": 3,
+          "unit": "litre",
+          "list_price": 580,
+          "charged_price": 580,
+          "line_total": 1740
+        },
+        {
+          "id": "demo-0044",
+          "product_id": null,
+          "name": "Eggs (dozen)",
+          "qty": 4,
+          "unit": "pc",
+          "list_price": 360,
+          "charged_price": 360,
+          "line_total": 1440
+        },
+        {
+          "id": "demo-0045",
+          "product_id": null,
+          "name": "Rice 1 kg",
+          "qty": 3,
+          "unit": "kg",
+          "list_price": 340,
+          "charged_price": 340,
+          "line_total": 1020
+        },
+        {
+          "id": "demo-0046",
+          "product_id": null,
+          "name": "Cheeni 1 kg",
+          "qty": 2,
+          "unit": "kg",
+          "list_price": 175,
+          "charged_price": 175,
+          "line_total": 350
+        }
+      ]
+    },
+    {
+      "id": "bill-0007",
+      "bill_no": "BILL-0007",
+      "days_ago": 3,
+      "time": "10:30",
+      "subtotal": 8000,
+      "discount": 0,
+      "discount_type": "flat",
+      "total": 8000,
+      "payment_method": "cash",
+      "tendered": 8150,
+      "change_due": 150,
+      "customer_id": null,
+      "template_id": "kiryana",
+      "template_fields": {},
+      "status": "valid",
+      "returned_by_bill_no": null,
+      "qr_code": null,
+      "held": false,
+      "lines": [
+        {
+          "id": "demo-0047",
+          "product_id": null,
+          "name": "Atta 10 kg",
+          "qty": 4,
+          "unit": "pc",
+          "list_price": 1150,
+          "charged_price": 1150,
+          "line_total": 4600
+        },
+        {
+          "id": "demo-0048",
+          "product_id": null,
+          "name": "Ghee 1 kg",
+          "qty": 2,
+          "unit": "kg",
+          "list_price": 620,
+          "charged_price": 620,
+          "line_total": 1240
+        },
+        {
+          "id": "demo-0049",
+          "product_id": null,
+          "name": "Cold drink 1.5 L",
+          "qty": 6,
+          "unit": "pc",
+          "list_price": 210,
+          "charged_price": 210,
+          "line_total": 1260
+        },
+        {
+          "id": "demo-0050",
+          "product_id": null,
+          "name": "Biscuits (pack)",
+          "qty": 10,
+          "unit": "pc",
+          "list_price": 90,
+          "charged_price": 90,
+          "line_total": 900
+        }
+      ]
+    },
+    {
+      "id": "bill-0008",
+      "bill_no": "BILL-0008",
+      "days_ago": 3,
+      "time": "13:45",
+      "subtotal": 6980,
+      "discount": 0,
+      "discount_type": "flat",
+      "total": 6980,
+      "payment_method": "cash",
+      "tendered": 7130,
+      "change_due": 150,
+      "customer_id": null,
+      "template_id": "kiryana",
+      "template_fields": {},
+      "status": "valid",
+      "returned_by_bill_no": null,
+      "qr_code": null,
+      "held": false,
+      "lines": [
+        {
+          "id": "demo-0051",
+          "product_id": null,
+          "name": "Rice 1 kg",
+          "qty": 8,
+          "unit": "kg",
+          "list_price": 340,
+          "charged_price": 340,
+          "line_total": 2720
+        },
+        {
+          "id": "demo-0052",
+          "product_id": null,
+          "name": "Daal masoor 1 kg",
+          "qty": 6,
+          "unit": "kg",
+          "list_price": 310,
+          "charged_price": 310,
+          "line_total": 1860
+        },
+        {
+          "id": "demo-0053",
+          "product_id": null,
+          "name": "Surf 1 kg",
+          "qty": 3,
+          "unit": "pc",
+          "list_price": 480,
+          "charged_price": 480,
+          "line_total": 1440
+        },
+        {
+          "id": "demo-0054",
+          "product_id": null,
+          "name": "Soap",
+          "qty": 8,
+          "unit": "pc",
+          "list_price": 120,
+          "charged_price": 120,
+          "line_total": 960
+        }
+      ]
+    },
+    {
+      "id": "bill-0009",
+      "bill_no": "BILL-0009",
+      "days_ago": 3,
+      "time": "15:10",
+      "subtotal": 1360,
+      "discount": 0,
+      "discount_type": "flat",
+      "total": 1360,
+      "payment_method": "udhaar",
+      "tendered": null,
+      "change_due": 0,
+      "customer_id": "c-ehsan",
+      "template_id": "kiryana",
+      "template_fields": {},
+      "status": "valid",
+      "returned_by_bill_no": null,
+      "qr_code": null,
+      "held": false,
+      "lines": [
+        {
+          "id": "demo-0055",
+          "product_id": null,
+          "name": "Atta 10 kg",
+          "qty": 1,
+          "unit": "pc",
+          "list_price": 1150,
+          "charged_price": 1150,
+          "line_total": 1150
+        },
+        {
+          "id": "demo-0056",
+          "product_id": null,
+          "name": "Soap",
+          "qty": 1,
+          "unit": "pc",
+          "list_price": 120,
+          "charged_price": 120,
+          "line_total": 120
+        },
+        {
+          "id": "demo-0057",
+          "product_id": null,
+          "name": "Biscuits (pack)",
+          "qty": 1,
+          "unit": "pc",
+          "list_price": 90,
+          "charged_price": 90,
+          "line_total": 90
+        }
+      ]
+    },
+    {
+      "id": "bill-0010",
+      "bill_no": "BILL-0010",
+      "days_ago": 2,
+      "time": "09:40",
+      "subtotal": 6390,
+      "discount": 0,
+      "discount_type": "flat",
+      "total": 6390,
+      "payment_method": "cash",
+      "tendered": 6540,
+      "change_due": 150,
+      "customer_id": null,
+      "template_id": "kiryana",
+      "template_fields": {},
+      "status": "valid",
+      "returned_by_bill_no": null,
+      "qr_code": null,
+      "held": false,
+      "lines": [
+        {
+          "id": "demo-0058",
+          "product_id": null,
+          "name": "Cooking oil 1 L",
+          "qty": 5,
+          "unit": "litre",
+          "list_price": 580,
+          "charged_price": 580,
+          "line_total": 2900
+        },
+        {
+          "id": "demo-0059",
+          "product_id": null,
+          "name": "Eggs (dozen)",
+          "qty": 5,
+          "unit": "pc",
+          "list_price": 360,
+          "charged_price": 360,
+          "line_total": 1800
+        },
+        {
+          "id": "demo-0060",
+          "product_id": null,
+          "name": "Cheeni 1 kg",
+          "qty": 6,
+          "unit": "kg",
+          "list_price": 175,
+          "charged_price": 175,
+          "line_total": 1050
+        },
+        {
+          "id": "demo-0061",
+          "product_id": null,
+          "name": "Patti (tea) 250 g",
+          "qty": 2,
+          "unit": "pc",
+          "list_price": 320,
+          "charged_price": 320,
+          "line_total": 640
+        }
+      ]
+    },
+    {
+      "id": "bill-0011",
+      "bill_no": "BILL-0011",
+      "days_ago": 2,
+      "time": "18:10",
+      "subtotal": 6360,
+      "discount": 0,
+      "discount_type": "flat",
+      "total": 6360,
+      "payment_method": "jazzcash",
+      "tendered": null,
+      "change_due": 0,
+      "customer_id": null,
+      "template_id": "kiryana",
+      "template_fields": {},
+      "status": "valid",
+      "returned_by_bill_no": null,
+      "qr_code": null,
+      "held": false,
+      "lines": [
+        {
+          "id": "demo-0062",
+          "product_id": null,
+          "name": "Atta 10 kg",
+          "qty": 2,
+          "unit": "pc",
+          "list_price": 1150,
+          "charged_price": 1150,
+          "line_total": 2300
+        },
+        {
+          "id": "demo-0063",
+          "product_id": null,
+          "name": "Ghee 1 kg",
+          "qty": 3,
+          "unit": "kg",
+          "list_price": 620,
+          "charged_price": 620,
+          "line_total": 1860
+        },
+        {
+          "id": "demo-0064",
+          "product_id": null,
+          "name": "Rice 1 kg",
+          "qty": 4,
+          "unit": "kg",
+          "list_price": 340,
+          "charged_price": 340,
+          "line_total": 1360
+        },
+        {
+          "id": "demo-0065",
+          "product_id": null,
+          "name": "Cold drink 1.5 L",
+          "qty": 4,
+          "unit": "pc",
+          "list_price": 210,
+          "charged_price": 210,
+          "line_total": 840
+        }
+      ]
+    },
+    {
+      "id": "bill-0012",
+      "bill_no": "BILL-0012",
+      "days_ago": 1,
+      "time": "11:20",
+      "subtotal": 630,
+      "discount": 0,
+      "discount_type": "flat",
+      "total": 630,
+      "payment_method": "cash",
+      "tendered": 630,
+      "change_due": 0,
+      "customer_id": null,
+      "template_id": "kiryana",
+      "template_fields": {},
+      "status": "returned",
+      "returned_by_bill_no": "BILL-0014",
+      "qr_code": null,
+      "held": false,
+      "lines": [
+        {
+          "id": "demo-0066",
+          "product_id": null,
+          "name": "Soap",
+          "qty": 2,
+          "unit": "pc",
+          "list_price": 120,
+          "charged_price": 120,
+          "line_total": 240
+        },
+        {
+          "id": "demo-0067",
+          "product_id": null,
+          "name": "Biscuits (pack)",
+          "qty": 2,
+          "unit": "pc",
+          "list_price": 90,
+          "charged_price": 90,
+          "line_total": 180
+        },
+        {
+          "id": "demo-0068",
+          "product_id": null,
+          "name": "Cold drink 1.5 L",
+          "qty": 1,
+          "unit": "pc",
+          "list_price": 210,
+          "charged_price": 210,
+          "line_total": 210
+        }
+      ]
+    },
+    {
+      "id": "bill-0013",
+      "bill_no": "BILL-0013",
+      "days_ago": 1,
+      "time": "16:55",
+      "subtotal": 9740,
+      "discount": 0,
+      "discount_type": "flat",
+      "total": 9740,
+      "payment_method": "cash",
+      "tendered": 9890,
+      "change_due": 150,
+      "customer_id": null,
+      "template_id": "kiryana",
+      "template_fields": {},
+      "status": "valid",
+      "returned_by_bill_no": null,
+      "qr_code": null,
+      "held": false,
+      "lines": [
+        {
+          "id": "demo-0069",
+          "product_id": null,
+          "name": "Atta 10 kg",
+          "qty": 3,
+          "unit": "pc",
+          "list_price": 1150,
+          "charged_price": 1150,
+          "line_total": 3450
+        },
+        {
+          "id": "demo-0070",
+          "product_id": null,
+          "name": "Cooking oil 1 L",
+          "qty": 4,
+          "unit": "litre",
+          "list_price": 580,
+          "charged_price": 580,
+          "line_total": 2320
+        },
+        {
+          "id": "demo-0071",
+          "product_id": null,
+          "name": "Rice 1 kg",
+          "qty": 5,
+          "unit": "kg",
+          "list_price": 340,
+          "charged_price": 340,
+          "line_total": 1700
+        },
+        {
+          "id": "demo-0072",
+          "product_id": null,
+          "name": "Daal masoor 1 kg",
+          "qty": 5,
+          "unit": "kg",
+          "list_price": 310,
+          "charged_price": 310,
+          "line_total": 1550
+        },
+        {
+          "id": "demo-0073",
+          "product_id": null,
+          "name": "Eggs (dozen)",
+          "qty": 2,
+          "unit": "pc",
+          "list_price": 360,
+          "charged_price": 360,
+          "line_total": 720
+        }
+      ]
+    },
+    {
+      "id": "bill-0014",
+      "bill_no": "BILL-0014",
+      "days_ago": 1,
+      "time": "17:05",
+      "subtotal": -630,
+      "discount": 0,
+      "discount_type": "flat",
+      "total": -630,
+      "payment_method": "cash",
+      "tendered": null,
+      "change_due": 0,
+      "customer_id": null,
+      "template_id": "kiryana",
+      "template_fields": {},
+      "status": "valid",
+      "returned_by_bill_no": null,
+      "qr_code": null,
+      "held": false,
+      "lines": [
+        {
+          "id": "demo-0074",
+          "product_id": null,
+          "name": "Wapsi — BILL-0012",
+          "qty": 1,
+          "unit": "pc",
+          "list_price": -630,
+          "charged_price": -630,
+          "line_total": -630
+        }
+      ],
+      "note": "Full-bill return of BILL-0012"
+    },
+    {
+      "id": "bill-0015",
+      "bill_no": "BILL-0015",
+      "days_ago": 0,
+      "time": "10:05",
+      "subtotal": 4405,
+      "discount": 0,
+      "discount_type": "flat",
+      "total": 4405,
+      "payment_method": "cash",
+      "tendered": 4555,
+      "change_due": 150,
+      "customer_id": null,
+      "template_id": "kiryana",
+      "template_fields": {},
+      "status": "valid",
+      "returned_by_bill_no": null,
+      "qr_code": null,
+      "held": false,
+      "lines": [
+        {
+          "id": "demo-0075",
+          "product_id": null,
+          "name": "Atta 10 kg",
+          "qty": 2,
+          "unit": "pc",
+          "list_price": 1150,
+          "charged_price": 1150,
+          "line_total": 2300
+        },
+        {
+          "id": "demo-0076",
+          "product_id": null,
+          "name": "Ghee 1 kg",
+          "qty": 1,
+          "unit": "kg",
+          "list_price": 620,
+          "charged_price": 620,
+          "line_total": 620
+        },
+        {
+          "id": "demo-0077",
+          "product_id": null,
+          "name": "Cheeni 1 kg",
+          "qty": 3,
+          "unit": "kg",
+          "list_price": 175,
+          "charged_price": 175,
+          "line_total": 525
+        },
+        {
+          "id": "demo-0078",
+          "product_id": null,
+          "name": "Surf 1 kg",
+          "qty": 2,
+          "unit": "pc",
+          "list_price": 480,
+          "charged_price": 480,
+          "line_total": 960
+        }
+      ]
+    }
+  ],
+  "cash_entries": [
+    {
+      "id": "demo-0079",
+      "direction": "out",
+      "category": "kharcha_chai",
+      "amount": 350,
+      "method": "cash",
+      "note": "Chai — staff",
+      "days_ago": 6,
+      "time": "11:00"
+    },
+    {
+      "id": "demo-0080",
+      "direction": "out",
+      "category": "kharcha_transport",
+      "amount": 800,
+      "method": "cash",
+      "note": "Rickshaw — maal lana",
+      "days_ago": 5,
+      "time": "09:00"
+    },
+    {
+      "id": "demo-0081",
+      "direction": "out",
+      "category": "kharcha_chai",
+      "amount": 300,
+      "method": "cash",
+      "note": "Chai",
+      "days_ago": 4,
+      "time": "16:30"
+    },
+    {
+      "id": "demo-0082",
+      "direction": "out",
+      "category": "kharcha_kiraya",
+      "amount": 15000,
+      "method": "cash",
+      "note": "Dukaan kiraya — mahina",
+      "days_ago": 3,
+      "time": "10:00"
+    },
+    {
+      "id": "demo-0083",
+      "direction": "out",
+      "category": "kharcha_bijli",
+      "amount": 3200,
+      "method": "cash",
+      "note": "Bijli bill",
+      "days_ago": 2,
+      "time": "12:00"
+    },
+    {
+      "id": "demo-0084",
+      "direction": "out",
+      "category": "ghar_le_gaya",
+      "amount": 5000,
+      "method": "cash",
+      "note": "Ghar le gaya",
+      "days_ago": 1,
+      "time": "21:00"
+    },
+    {
+      "id": "demo-0085",
+      "direction": "out",
+      "category": "bank_jama",
+      "amount": 10000,
+      "method": "cash",
+      "note": "Bank jama",
+      "days_ago": 1,
+      "time": "15:00"
+    },
+    {
+      "id": "demo-0086",
+      "direction": "in",
+      "category": "extra_cash_in",
+      "amount": 2000,
+      "method": "cash",
+      "note": "Extra cash in — purani udhaar cash",
+      "days_ago": 0,
+      "time": "09:00"
+    }
+  ],
+  "day_closes": [
+    {
+      "id": "demo-0087",
+      "date_days_ago": 6,
+      "opening_float": 0,
+      "expected_cash": 5600,
+      "counted_cash": 5600,
+      "difference": 0,
+      "denominations": {
+        "10": 0,
+        "20": 0,
+        "50": 0,
+        "100": 1,
+        "500": 1,
+        "1000": 0,
+        "5000": 1,
+        "coins": 0
+      },
+      "sales_total": 9640,
+      "cash_sales": 5200,
+      "wallet_sales": 4440,
+      "udhaar_given": 0,
+      "wasooli_total": 750,
+      "kharcha_total": 350,
+      "supplier_paid_cash": 0,
+      "note": "",
+      "closed_at_time": "21:30"
+    },
+    {
+      "id": "demo-0088",
+      "date_days_ago": 5,
+      "opening_float": 5600,
+      "expected_cash": 18995,
+      "counted_cash": 18995,
+      "difference": 0,
+      "denominations": {
+        "10": 0,
+        "20": 2,
+        "50": 1,
+        "100": 4,
+        "500": 1,
+        "1000": 3,
+        "5000": 3,
+        "coins": 5
+      },
+      "sales_total": 13695,
+      "cash_sales": 13695,
+      "wallet_sales": 0,
+      "udhaar_given": 0,
+      "wasooli_total": 500,
+      "kharcha_total": 800,
+      "supplier_paid_cash": 0,
+      "note": "",
+      "closed_at_time": "21:30"
+    },
+    {
+      "id": "demo-0089",
+      "date_days_ago": 4,
+      "opening_float": 18995,
+      "expected_cash": 23245,
+      "counted_cash": 23245,
+      "difference": 0,
+      "denominations": {
+        "10": 0,
+        "20": 2,
+        "50": 0,
+        "100": 2,
+        "500": 0,
+        "1000": 3,
+        "5000": 4,
+        "coins": 5
+      },
+      "sales_total": 10010,
+      "cash_sales": 4550,
+      "wallet_sales": 5460,
+      "udhaar_given": 0,
+      "wasooli_total": 0,
+      "kharcha_total": 300,
+      "supplier_paid_cash": 0,
+      "note": "",
+      "closed_at_time": "21:30"
+    },
+    {
+      "id": "demo-0090",
+      "date_days_ago": 3,
+      "opening_float": 23245,
+      "expected_cash": 23225,
+      "counted_cash": 23225,
+      "difference": 0,
+      "denominations": {
+        "10": 0,
+        "20": 1,
+        "50": 0,
+        "100": 2,
+        "500": 0,
+        "1000": 3,
+        "5000": 4,
+        "coins": 5
+      },
+      "sales_total": 16340,
+      "cash_sales": 14980,
+      "wallet_sales": 0,
+      "udhaar_given": 1360,
+      "wasooli_total": 0,
+      "kharcha_total": 15000,
+      "supplier_paid_cash": 0,
+      "note": "",
+      "closed_at_time": "21:30"
+    },
+    {
+      "id": "demo-0091",
+      "date_days_ago": 2,
+      "opening_float": 23225,
+      "expected_cash": 21915,
+      "counted_cash": 21915,
+      "difference": 0,
+      "denominations": {
+        "10": 1,
+        "20": 0,
+        "50": 0,
+        "100": 4,
+        "500": 1,
+        "1000": 1,
+        "5000": 4,
+        "coins": 5
+      },
+      "sales_total": 12750,
+      "cash_sales": 6390,
+      "wallet_sales": 6360,
+      "udhaar_given": 0,
+      "wasooli_total": 3000,
+      "kharcha_total": 3200,
+      "supplier_paid_cash": 7500,
+      "note": "",
+      "closed_at_time": "21:30"
+    },
+    {
+      "id": "demo-0092",
+      "date_days_ago": 1,
+      "opening_float": 21915,
+      "expected_cash": 16655,
+      "counted_cash": 16655,
+      "difference": 0,
+      "denominations": {
+        "10": 0,
+        "20": 0,
+        "50": 1,
+        "100": 1,
+        "500": 1,
+        "1000": 1,
+        "5000": 3,
+        "coins": 5
+      },
+      "sales_total": 9740,
+      "cash_sales": 10370,
+      "wallet_sales": 0,
+      "udhaar_given": 0,
+      "wasooli_total": 0,
+      "kharcha_total": 0,
+      "supplier_paid_cash": 0,
+      "note": "",
+      "closed_at_time": "21:30"
+    }
+  ],
+  "reminders_log": [
+    {
+      "id": "demo-0093",
+      "party_id": "c-ahmed",
+      "stage": 2,
+      "template": "B",
+      "days_ago": 1,
+      "time": "10:00",
+      "channel": "whatsapp"
+    },
+    {
+      "id": "demo-0094",
+      "party_id": "c-bilal",
+      "stage": 3,
+      "template": "C",
+      "days_ago": 2,
+      "time": "11:30",
+      "channel": "whatsapp"
+    },
+    {
+      "id": "demo-0095",
+      "party_id": "c-ehsan",
+      "stage": 1,
+      "template": "A",
+      "days_ago": 1,
+      "time": "09:15",
+      "channel": "whatsapp"
+    }
+  ]
+}
